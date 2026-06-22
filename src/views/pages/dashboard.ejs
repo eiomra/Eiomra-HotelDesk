@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+
+<section class="dashboard-grid guest-dashboard">
+  <div class="stat-grid span-8">
+    <% stats.forEach((item) => { %>
+      <article class="stat-card"><span class="stat-icon">◈</span><p><%= item.label %></p><strong><%= item.value %></strong><em><%= item.trend %> from last week</em></article>
+    <% }) %>
+  </div>
+
+  <article class="panel span-5">
+    <div class="panel-heading"><h2>Your upcoming stay</h2><a href="/bookings">View all</a></div>
+    <div class="stay-card">
+      <img src="/assets/room-deluxe.png" alt="Deluxe Suite" />
+      <div>
+        <span class="status-pill checked-in">Checked in</span>
+        <h3>Deluxe Suite · Room 101</h3>
+        <p>Aug 21, 2026 - Aug 24, 2026</p>
+        <div class="mini-metrics"><span>2 Adults</span><span>Breakfast</span><span>Key KC-101-A</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="panel span-3">
+    <div class="panel-heading"><h2>Payment status</h2></div>
+    <div class="payment-summary"><strong>₦255,000</strong><span>Paid online</span><div class="progress"><i style="width: 100%"></i></div></div>
+    <a class="secondary-link" href="/payments">View receipts →</a>
+  </article>
+
+  <article class="panel span-5">
+    <div class="panel-heading"><h2>Reservation history</h2><a href="/bookings">Manage</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reference</th><th>Room</th><th>Check-in</th><th>Status</th><th>Amount</th></tr></thead>
+        <tbody>
+          <% bookings.slice(0, 4).forEach((booking) => { %>
+            <tr><td><%= booking.ref %></td><td><%= booking.room %> · <%= booking.type %></td><td><%= booking.checkIn %></td><td><span class="status-pill"><%= booking.status %></span></td><td><%= booking.amount %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="panel span-3">
+    <div class="panel-heading"><h2>Guest profile</h2><a href="/profile">Edit</a></div>
+    <div class="profile-card-mini">
+      <img src="<%= currentUser.avatarUrl || '/assets/avatar-guest.png' %>" alt="Guest" />
+      <strong><%= currentUser.name %></strong>
+      <span><%= currentUser.email %></span>
+      <p>Quiet room · Late checkout when available</p>
+    </div>
+  </article>
+
+  <article class="panel span-8">
+    <div class="panel-heading"><h2>Explore available rooms</h2><a href="/rooms">See all</a></div>
+    <div class="room-strip">
+      <% rooms.filter(room => room.status === 'Available').forEach((room) => { %>
+        <div class="room-mini"><img src="<%= room.image %>" alt=""><div><strong><%= room.type %></strong><span>Room <%= room.number %> · <%= room.price %>/night</span></div><a href="/bookings">Book</a></div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<%- include('../partials/dashboard-shell-close') %>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="public-body">
+  <%- include('../partials/site-nav', { active }) %>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-copy">
+        <span class="eyebrow">Hotel and guest house operations</span>
+        <h1>Run better stays with one modern hotel desk.</h1>
+        <p>Eiomra HotelDesk helps hotels and guest houses manage rooms, bookings, check-ins, check-outs, payments, guests, staff and admin operations from one professional dashboard.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="/register">Start booking</a>
+          <a class="outline-button" href="/dashboard">View dashboard</a>
+        </div>
+        <div class="trusted-row">
+          <div class="avatar-stack"><img src="/assets/avatar-admin.png" alt=""><img src="/assets/avatar-staff.png" alt=""><img src="/assets/avatar-guest.png" alt=""></div>
+          <div><strong>10K+ managed stays</strong><span>Trusted by boutique hotels, guest houses and apartments.</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="/assets/hero-hotel.png" alt="Elegant hotel building" />
+        <div class="floating-panel why-panel">
+          <strong>Why HotelDesk?</strong>
+          <span>✓ Live room availability</span>
+          <span>✓ Check-in/out workflows</span>
+          <span>✓ Payment tracking</span>
+          <span>✓ Guest and staff profiles</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-section" id="services">
+      <div class="image-card large-image"><img src="/assets/lobby-lounge.png" alt="Hotel lobby lounge" /></div>
+      <div class="content-card">
+        <span class="eyebrow">Our services</span>
+        <h2>Reservations, rooms and guests in perfect sync.</h2>
+        <p>Replace scattered spreadsheets with a clean operating desk for every booking and guest journey.</p>
+        <div class="service-grid">
+          <div><span>⌂</span><strong>Room availability</strong><p>Track open, reserved, occupied, cleaning and maintenance rooms.</p></div>
+          <div><span>▤</span><strong>Bookings</strong><p>Create and monitor reservations from website, walk-ins and partners.</p></div>
+          <div><span>↔</span><strong>Check-in/out</strong><p>Manage arrivals, key cards, deposits and departures.</p></div>
+          <div><span>◉</span><strong>Payments</strong><p>Record cash, transfer, POS, online and card payments.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="properties-section" id="rooms">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Featured rooms</span>
+          <h2>Rooms guests love to book.</h2>
+        </div>
+        <a href="/rooms">View all rooms →</a>
+      </div>
+      <div class="room-card-grid">
+        <% featuredRooms.forEach((room) => { %>
+          <article class="room-card">
+            <img src="<%= room.image %>" alt="<%= room.type %>" />
+            <div>
+              <span class="status-pill <%= room.status.toLowerCase().replace(' ', '-') %>"><%= room.status %></span>
+              <h3><%= room.type %></h3>
+              <p>Room <%= room.number %> · Floor <%= room.floor %></p>
+              <strong><%= room.price %><small>/night</small></strong>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="cta-band" id="pricing">
+      <div>
+        <span class="eyebrow">Smart property operations</span>
+        <h2>Give your front desk a calmer workflow.</h2>
+        <p>Use one dashboard for reservations, guests, payments, staff and room status. Perfect for hotels, guest houses and serviced apartments.</p>
+        <a class="gold-button" href="/register">Create your account</a>
+      </div>
+      <img src="/assets/guest-house.png" alt="Premium guest house" />
+    </section>
+
+    <section class="metrics-row">
+      <div><strong>500+</strong><span>Rooms managed</span></div>
+      <div><strong>15+</strong><span>Years hospitality experience</span></div>
+      <div><strong>25+</strong><span>Admin tools included</span></div>
+      <div><strong>99%</strong><span>Reservation visibility</span></div>
+    </section>
+
+    <section class="knowledge-section">
+      <div>
+        <span class="eyebrow">Knowledge hub</span>
+        <h2>Everything your hotel team needs.</h2>
+        <details open><summary>Can guests book online?</summary><p>Yes. The project includes user registration, guest dashboards and room display pages ready for booking workflows.</p></details>
+        <details><summary>Can admins manage staff?</summary><p>Yes. Admin pages include staff, guests, bookings, rooms and payments sections.</p></details>
+        <details><summary>Does it support PostgreSQL?</summary><p>Yes. Prisma is configured for PostgreSQL with room, guest, booking, payment, staff and check-in models.</p></details>
+      </div>
+      <aside class="help-card">
+        <img src="/assets/skyline-hotel.png" alt="Hotel skyline" />
+        <strong>Need a premium desk?</strong>
+        <p>Start from this project and customize it for your property.</p>
+        <a href="/login">Open HotelDesk</a>
+      </aside>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

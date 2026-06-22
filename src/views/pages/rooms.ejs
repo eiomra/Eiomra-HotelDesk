@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><%- include('../partials/head') %></head><body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+<section class="page-section">
+  <div class="section-toolbar"><div><span class="eyebrow">Room operation</span><h2>Rooms and availability</h2></div><button class="primary-button small">Add room</button></div>
+  <div class="room-card-grid dashboard-cards">
+    <% rooms.forEach(room => { %>
+      <article class="room-card room-manager-card"><img src="<%= room.image %>" alt=""><div><span class="status-pill <%= room.status.toLowerCase() %>"><%= room.status %></span><h3><%= room.type %></h3><p>Room <%= room.number %> · Floor <%= room.floor %></p><strong><%= room.price %><small>/night</small></strong><div class="card-actions"><button>Update status</button><button>View</button></div></div></article>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/dashboard-shell-close') %>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body class="auth-body">
+  <a class="auth-logo logo-mark" href="/"><img src="/assets/logo.svg" alt=""><span>Eiomra <strong>HotelDesk</strong></span></a>
+  <main class="auth-shell">
+    <section class="auth-art">
+      <img src="/assets/hero-hotel.png" alt="HotelDesk preview" />
+      <div>
+        <span class="eyebrow">Welcome back</span>
+        <h1>Access your hotel operations desk.</h1>
+        <p>Login to manage bookings, room availability, guest details, check-ins, payments and staff operations.</p>
+      </div>
+    </section>
+    <section class="auth-card">
+      <span class="eyebrow">Login</span>
+      <h2>Sign in to HotelDesk</h2>
+      <% if (error) { %><div class="alert"><%= error %></div><% } %>
+      <form action="/login" method="post" class="form-grid">
+        <input type="hidden" name="next" value="<%= next %>" />
+        <label>Email address<input type="email" name="email" value="<%= email %>" placeholder="admin@eiomra.test" required /></label>
+        <label>Password<input type="password" name="password" placeholder="password123" required /></label>
+        <button class="primary-button full" type="submit">Login</button>
+      </form>
+      <p class="auth-note">No account yet? <a href="/register">Create an account</a></p>
+      <div class="demo-box"><strong>Demo admin:</strong> admin@eiomra.test / password123</div>
+    </section>
+  </main>
+</body>
+</html>

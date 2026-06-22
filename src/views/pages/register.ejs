@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body class="auth-body">
+  <a class="auth-logo logo-mark" href="/"><img src="/assets/logo.svg" alt=""><span>Eiomra <strong>HotelDesk</strong></span></a>
+  <main class="auth-shell register-shell">
+    <section class="auth-art">
+      <img src="/assets/lobby-lounge.png" alt="Hotel lobby" />
+      <div>
+        <span class="eyebrow">Guest registration</span>
+        <h1>Book faster and manage your stay.</h1>
+        <p>Create a guest account to view reservations, payment history, check-in details and personal preferences.</p>
+      </div>
+    </section>
+    <section class="auth-card">
+      <span class="eyebrow">Register</span>
+      <h2>Create your HotelDesk account</h2>
+      <% if (error) { %><div class="alert"><%= error %></div><% } %>
+      <form action="/register" method="post" class="form-grid two-cols">
+        <label>Full name<input type="text" name="name" value="<%= form.name || '' %>" placeholder="Your name" required /></label>
+        <label>Email<input type="email" name="email" value="<%= form.email || '' %>" placeholder="you@example.com" required /></label>
+        <label>Phone<input type="tel" name="phone" value="<%= form.phone || '' %>" placeholder="+234 800 000 0000" /></label>
+        <label>Password<input type="password" name="password" placeholder="Minimum 6 characters" required /></label>
+        <label>Confirm password<input type="password" name="confirmPassword" placeholder="Repeat password" required /></label>
+        <button class="primary-button full span-2" type="submit">Create account</button>
+      </form>
+      <p class="auth-note">Already have an account? <a href="/login">Login</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><%- include('../partials/head') %></head><body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+<section class="page-section">
+  <div class="section-toolbar"><div><span class="eyebrow">Reservations</span><h2>Bookings</h2></div><button class="primary-button small">New booking</button></div>
+  <div class="panel form-panel">
+    <form class="booking-form">
+      <label>Guest name<input placeholder="Guest full name"></label><label>Room<select><% rooms.forEach(room => { %><option><%= room.number %> · <%= room.type %></option><% }) %></select></label><label>Check-in<input type="date"></label><label>Check-out<input type="date"></label><button type="button" class="primary-button small">Create reservation</button>
+    </form>
+  </div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Guest</th><th>Room</th><th>Source</th><th>Dates</th><th>Status</th><th>Amount</th></tr></thead><tbody><% bookings.forEach(booking => { %><tr><td><%= booking.ref %></td><td><%= booking.guest %></td><td><%= booking.room %> · <%= booking.type %></td><td><%= booking.source %></td><td><%= booking.checkIn %> - <%= booking.checkOut %></td><td><span class="status-pill"><%= booking.status %></span></td><td><%= booking.amount %></td></tr><% }) %></tbody></table></div></div>
+</section>
+<%- include('../partials/dashboard-shell-close') %>
+</body></html>

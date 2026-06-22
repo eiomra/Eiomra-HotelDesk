@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><%- include('../partials/head') %></head><body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+<section class="page-section">
+  <div class="section-toolbar"><div><span class="eyebrow">Payment records</span><h2>Payments</h2></div><button class="primary-button small">Record payment</button></div>
+  <div class="stat-grid compact"><article class="stat-card"><p>Paid</p><strong>₦33.4m</strong><em>Online, POS, transfer</em></article><article class="stat-card"><p>Pending</p><strong>₦5.8m</strong><em>7 reservations</em></article><article class="stat-card"><p>Refunds</p><strong>₦240k</strong><em>This month</em></article></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Payment Ref</th><th>Booking</th><th>Guest</th><th>Method</th><th>Status</th><th>Amount</th><th>Date</th></tr></thead><tbody><% payments.forEach(payment => { %><tr><td><%= payment.ref %></td><td><%= payment.booking %></td><td><%= payment.guest %></td><td><%= payment.method %></td><td><span class="status-pill"><%= payment.status %></span></td><td><%= payment.amount %></td><td><%= payment.date %></td></tr><% }) %></tbody></table></div></div>
+</section>
+<%- include('../partials/dashboard-shell-close') %>
+</body></html>

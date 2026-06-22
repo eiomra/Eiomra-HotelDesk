@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head') %></head>
+<body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+
+<section class="dashboard-grid">
+  <div class="stat-grid span-8">
+    <% stats.forEach((item) => { %>
+      <article class="stat-card"><span class="stat-icon">◈</span><p><%= item.label %></p><strong><%= item.value %></strong><em><%= item.trend %> from last week</em></article>
+    <% }) %>
+  </div>
+
+  <aside class="panel calendar-panel span-4">
+    <div class="panel-heading"><h2>Calendar</h2><button>Week 4</button></div>
+    <div class="calendar-tabs"><span class="active">Suites</span><span>Deluxe</span><span>Single</span><span>Double</span></div>
+    <div class="booking-days">
+      <% calendarDays.forEach((day) => { %>
+        <div class="booking-day <%= day.available ? 'available' : '' %>"><strong><%= day.day %></strong><span><%= day.label %></span><p><%= day.available ? 'Available room' : day.bookings + ' Bookings' %></p><em>•••</em></div>
+      <% }) %>
+    </div>
+  </aside>
+
+  <article class="panel chart-panel span-5">
+    <div class="panel-heading"><h2>Occupancy</h2><button>Week</button></div>
+    <div class="area-chart" aria-label="Occupancy chart"><svg viewBox="0 0 520 260" role="img"><defs><linearGradient id="occ" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f5132" stop-opacity="0.35"/><stop offset="100%" stop-color="#0f5132" stop-opacity="0"/></linearGradient></defs><path d="M10 215 L70 214 L130 80 L190 80 L250 145 L310 72 L370 72 L430 104 L510 110 L510 250 L10 250 Z" fill="url(#occ)"/><path d="M10 215 L70 214 L130 80 L190 80 L250 145 L310 72 L370 72 L430 104 L510 110" fill="none" stroke="#0f5132" stroke-width="5" stroke-linecap="round"/><g fill="#0f5132"><circle cx="250" cy="145" r="6"/><circle cx="310" cy="72" r="6"/></g></svg></div>
+  </article>
+
+  <article class="panel platform-panel span-3">
+    <div class="panel-heading"><h2>Booking by platform</h2><button>•••</button></div>
+    <div class="donut-wrap"><div class="donut"></div><ul><% platformBreakdown.forEach(item => { %><li><span></span><%= item.value %>% <%= item.label %></li><% }) %></ul></div>
+  </article>
+
+  <article class="panel span-4">
+    <div class="panel-heading"><h2>Tasks</h2><button>•••</button></div>
+    <div class="task-list">
+      <div><span>June 11, 2026</span><strong>Setup conference room for 10am meeting</strong></div>
+      <div><span>June 17, 2026</span><strong>Restock minibar for executive rooms</strong></div>
+      <div><span>June 18, 2026</span><strong>Review pending bank transfers</strong></div>
+    </div>
+  </article>
+
+  <article class="panel span-5">
+    <div class="panel-heading"><h2>Revenue overview</h2><button>30 days</button></div>
+    <div class="revenue-grid"><div><strong>₦41,234,457</strong><span>Total revenue</span></div><div><strong>₦31,234,457</strong><span>Offline revenue</span></div><div><strong>₦10,000,000</strong><span>Platform revenue</span></div></div>
+    <div class="channel-bars"><span>Website<i style="width:76%"></i></span><span>Booking partners<i style="width:62%"></i></span><span>Walk-ins<i style="width:44%"></i></span><span>Social media<i style="width:29%"></i></span></div>
+  </article>
+
+  <article class="panel span-4">
+    <div class="panel-heading"><h2>Room availability</h2><a href="/rooms">Manage</a></div>
+    <div class="room-status-grid">
+      <% rooms.forEach(room => { %>
+        <a href="/rooms" class="room-status-card"><strong><%= room.number %></strong><span><%= room.type %></span><em class="status-pill <%= room.status.toLowerCase() %>"><%= room.status %></em></a>
+      <% }) %>
+    </div>
+  </article>
+
+  <article class="panel span-8">
+    <div class="panel-heading"><h2>Latest reservations</h2><a href="/bookings">View all</a></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reference</th><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th><th>Amount</th></tr></thead>
+        <tbody>
+          <% bookings.forEach(booking => { %>
+            <tr><td><%= booking.ref %></td><td><%= booking.guest %></td><td><%= booking.room %> · <%= booking.type %></td><td><%= booking.checkIn %> - <%= booking.checkOut %></td><td><span class="status-pill"><%= booking.status %></span></td><td><%= booking.amount %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="panel span-4">
+    <div class="panel-heading"><h2>New arrivals</h2><a href="/guests">View all</a></div>
+    <div class="arrival-list">
+      <% guests.forEach(guest => { %>
+        <div><img src="<%= guest.avatar %>" alt=""><div><strong><%= guest.name %></strong><span><%= guest.nationality %> · <%= guest.stays %> stays</span></div><button>•••</button></div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<%- include('../partials/dashboard-shell-close') %>
+</body>
+</html>

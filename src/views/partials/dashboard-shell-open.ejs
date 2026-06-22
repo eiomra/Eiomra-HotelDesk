@@ -1,0 +1,48 @@
+<div class="dashboard-app">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="/">
+      <img src="/assets/logo.svg" alt="Eiomra HotelDesk" />
+      <span>Eiomra <strong>HotelDesk</strong></span>
+    </a>
+    <p class="sidebar-label">Daily operation</p>
+    <nav class="sidebar-nav">
+      <a class="<%= active === 'dashboard' ? 'active' : '' %>" href="/dashboard"><span>▦</span> Overview</a>
+      <a class="<%= active === 'admin' ? 'active' : '' %>" href="/admin"><span>◫</span> Admin</a>
+      <a class="<%= active === 'bookings' ? 'active' : '' %>" href="/bookings"><span>▤</span> Reservations</a>
+      <a class="<%= active === 'rooms' ? 'active' : '' %>" href="/rooms"><span>▧</span> Room operation</a>
+      <a class="<%= active === 'guests' ? 'active' : '' %>" href="/guests"><span>◎</span> Guests</a>
+      <a class="<%= active === 'payments' ? 'active' : '' %>" href="/payments"><span>◉</span> Payments</a>
+      <a class="<%= active === 'staff' ? 'active' : '' %>" href="/staff"><span>☷</span> Staff</a>
+    </nav>
+    <p class="sidebar-label">Account</p>
+    <nav class="sidebar-nav">
+      <a class="<%= active === 'profile' ? 'active' : '' %>" href="/profile"><span>☻</span> Profile</a>
+      <a href="/"><span>⌂</span> Homepage</a>
+    </nav>
+    <div class="upgrade-card">
+      <img src="/assets/dashboard-illustration.png" alt="HotelDesk dashboard illustration" />
+      <strong>Upgrade your front desk</strong>
+      <p>Automate bookings, payments and room status in one place.</p>
+      <a href="/admin">Explore admin</a>
+    </div>
+  </aside>
+  <main class="dashboard-main">
+    <header class="dashboard-topbar">
+      <div>
+        <span class="eyebrow">Eiomra HotelDesk</span>
+        <h1><%= title %></h1>
+      </div>
+      <div class="topbar-actions">
+        <label class="search-pill">
+          <span>⌕</span>
+          <input type="search" placeholder="Search booking, guest, room..." />
+        </label>
+        <% if (currentUser) { %>
+          <div class="user-chip">
+            <img src="<%= currentUser.avatarUrl || '/assets/avatar-guest.png' %>" alt="<%= currentUser.name %>" />
+            <div><strong><%= currentUser.name %></strong><span><%= currentUser.role %></span></div>
+          </div>
+          <form action="/logout" method="post"><button class="icon-button" type="submit">↳</button></form>
+        <% } %>
+      </div>
+    </header>

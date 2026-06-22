@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><%- include('../partials/head') %></head><body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+<section class="page-section">
+  <div class="section-toolbar"><div><span class="eyebrow">Staff management</span><h2>Staff</h2></div><button class="primary-button small">Invite staff</button></div>
+  <div class="guest-grid">
+    <% staff.forEach(person => { %>
+      <article class="guest-card staff-card"><img src="<%= person.avatar %>" alt=""><h3><%= person.name %></h3><p><%= person.role %></p><span><%= person.shift %> shift</span><div><strong><%= person.status %></strong><small>Current status</small></div><button>View schedule</button></article>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/dashboard-shell-close') %>
+</body></html>

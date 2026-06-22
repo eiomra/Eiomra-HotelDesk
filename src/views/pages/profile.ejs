@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><%- include('../partials/head') %></head><body class="dashboard-body">
+<%- include('../partials/dashboard-shell-open', { active, title }) %>
+<section class="page-section profile-layout">
+  <article class="panel profile-panel"><img src="<%= currentUser.avatarUrl || '/assets/avatar-guest.png' %>" alt=""><h2><%= currentUser.name %></h2><p><%= currentUser.email %></p><span class="status-pill"><%= currentUser.role %></span><div class="profile-stats"><div><strong>4</strong><span>Stays</span></div><div><strong>₦255k</strong><span>Paid</span></div><div><strong>2</strong><span>Upcoming</span></div></div></article>
+  <article class="panel"><div class="panel-heading"><h2>Profile details</h2><button>Edit</button></div><form class="form-grid two-cols profile-form"><label>Name<input value="<%= currentUser.name %>"></label><label>Email<input value="<%= currentUser.email %>"></label><label>Phone<input value="+234 800 555 0182"></label><label>Nationality<input value="Nigeria"></label><label class="span-2">Preferences<textarea>Quiet room, late checkout when available.</textarea></label><button type="button" class="primary-button small span-2">Save changes</button></form></article>
+</section>
+<%- include('../partials/dashboard-shell-close') %>
+</body></html>
